@@ -32,24 +32,18 @@
   <dialog id="settings">
     <h2>⚙️ Configuración de API</h2>
     <p>
-      Esta app usa la API pública de <strong>Giphy</strong> o <strong>Tenor</strong>.
-      Pega tu API key (se guarda solo en tu navegador).
+      Esta app usa la <strong>API de Giphy</strong>. Consigue tu API key gratis
+      (tarda 2 minutos) y pégala aquí — se guarda solo en tu navegador.
     </p>
     <label>
-      Proveedor:
-      <select id="provider">
-        <option value="giphy">Giphy</option>
-        <option value="tenor">Tenor</option>
-      </select>
-    </label>
-    <label>
-      API Key:
+      API Key de Giphy:
       <input id="api-key" type="password" placeholder="pega aquí tu API key" />
     </label>
     <p class="hint">
-      Consigue una gratis:
-      <a href="https://developers.giphy.com/dashboard/" target="_blank" rel="noopener">Giphy Developers</a> ·
-      <a href="https://tenor.googleapis.com/v2#featured" target="_blank" rel="noopener">Tenor (Google Cloud)</a>
+      Cómo conseguirla:
+      <a href="https://developers.giphy.com/dashboard/" target="_blank" rel="noopener">1. Crea una cuenta en Giphy Developers</a> →
+      <a href="https://developers.giphy.com/dashboard/#/createapp" target="_blank" rel="noopener">2. Crea una app (elige «API»)</a> →
+      copia la clave que aparece.
     </p>
     <div class="dialog-actions">
       <button id="save-settings">Guardar</button>

@@ -1,7 +1,6 @@
 const STORE_KEY = "gif-search-config";
 
 const state = {
-  provider: "giphy",
   apiKey: "",
   query: "",
   nextOffset: 0,
@@ -28,23 +27,14 @@ const els = {
 function loadConfig() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
-    state.provider = saved.provider || "giphy";
     state.apiKey = saved.apiKey || "";
   } catch {
-    state.provider = "giphy";
     state.apiKey = "";
   }
 }
 
 function saveConfig() {
-  localStorage.setItem(
-    STORE_KEY,
-    JSON.stringify({ provider: state.provider, apiKey: state.apiKey })
-  );
-}
-
-function hasKey() {
-  return state.provider === "giphy" ? !!state.apiKey : true;
+  localStorage.setItem(STORE_KEY, JSON.stringify({ apiKey: state.apiKey }));
 }
 
 function setStatus(msg) {
@@ -67,14 +57,7 @@ async function giphyFetch(endpoint, params) {
   return res.json();
 }
 
-async function giphySearch(q, offset) {
-  const data = await giphyFetch("search", {
-    q,
-    limit: 24,
-    offset,
-    rating: "pg-13",
-    lang: "es",
-  });
+function giphyMap(data, offset, hasMore) {
   return {
     items: (data.data || []).map((g) => ({
       id: g.id,
@@ -85,92 +68,24 @@ async function giphySearch(q, offset) {
       alt: g.title || "GIF",
     })),
     nextOffset: offset + (data.data?.length || 0),
-    hasMore: (data.pagination?.total_count || 0) > offset + 24,
+    hasMore,
   };
+}
+
+async function giphySearch(q, offset) {
+  const data = await giphyFetch("search", { q, limit: 24, offset, rating: "pg-13", lang: "es" });
+  return giphyMap(data, offset, (data.pagination?.total_count || 0) > offset + 24);
 }
 
 async function giphyTrending(offset) {
-  const data = await giphyFetch("trending", {
-    limit: 24,
-    offset,
-    rating: "pg-13",
-  });
-  return {
-    items: (data.data || []).map((g) => ({
-      id: g.id,
-      url: g.images.downsized_medium.url,
-      width: +g.images.downsized_medium.width || 200,
-      height: +g.images.downsized_medium.height || 200,
-      page: g.url,
-      alt: g.title || "GIF",
-    })),
-    nextOffset: offset + (data.data?.length || 0),
-    hasMore: offset + 24 < 200,
-  };
-}
-
-async function tenorFetch(endpoint, params) {
-  const url = new URL(`https://tenor.googleapis.com/v2/${endpoint}`);
-  url.searchParams.set("key", state.apiKey || "AIzaSyAyimkuYQYF_FXVALexPuGQctUWRURdCYQ");
-  url.searchParams.set("client_key", "gif-search-demo");
-  for (const [k, v] of Object.entries(params)) {
-    url.searchParams.set(k, v);
-  }
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Tenor respondió ${res.status}`);
-  return res.json();
-}
-
-async function tenorSearch(q, pos) {
-  const data = await tenorFetch("search", {
-    q,
-    limit: 24,
-    pos: pos || "",
-    contentfilter: "medium",
-    media_filter: "gif",
-    random: "false",
-  });
-  return tenorNormalize(data);
-}
-
-async function tenorTrending(pos) {
-  const data = await tenorFetch("featured", {
-    limit: 24,
-    pos: pos || "",
-  });
-  return tenorNormalize(data);
-}
-
-function tenorNormalize(data) {
-  return {
-    items: (data.results || []).map((g) => {
-      const media = g.media_formats?.gif || g.media_formats?.tinygif || {};
-      return {
-        id: g.id,
-        url: media.url,
-        width: media.dims?.[0] || 200,
-        height: media.dims?.[1] || 200,
-        page: g.itemurl || g.url || "#",
-        alt: g.content_description || g.title || "GIF",
-      };
-    }),
-    nextPos: data.next || "",
-    hasMore: !!data.next,
-  };
+  const data = await giphyFetch("trending", { limit: 24, offset, rating: "pg-13" });
+  return giphyMap(data, offset, offset + 24 < 200);
 }
 
 async function fetchPage() {
-  const offset = state.nextOffset;
-  if (state.provider === "giphy") {
-    const out = state.query
-      ? await giphySearch(state.query, offset)
-      : await giphyTrending(offset);
-    return out;
-  }
-  const out = state.query
-    ? await tenorSearch(state.query, state.nextPos)
-    : await tenorTrending(state.nextPos);
-  return out;
+  return state.query
+    ? await giphySearch(state.query, state.nextOffset)
+    : await giphyTrending(state.nextOffset);
 }
 
 function renderCard(item) {
@@ -210,13 +125,11 @@ async function loadMore(reset = false) {
   if (reset) {
     els.results.innerHTML = "";
     state.nextOffset = 0;
-    state.nextPos = "";
     state.noMore = false;
   }
 
-  if (!hasKey()) {
-    setStatus("⚠️ Necesitas configurar una API key de Giphy para usar este proveedor. Haz clic en «⚙️ Configurar API key» abajo.");
-    els.settings.showModal();
+  if (!state.apiKey) {
+    setStatus("⚠️ Pega tu API key de Giphy para empezar (es gratis y tarda 2 minutos).");
     return;
   }
 
@@ -234,15 +147,19 @@ async function loadMore(reset = false) {
       els.results.appendChild(renderCard(item));
     }
     state.hasMore = page.hasMore;
-    if (state.provider === "giphy") state.nextOffset = page.nextOffset;
-    else state.nextPos = page.nextPos;
+    state.nextOffset = page.nextOffset;
     if (!page.items.length && reset) {
-      setStatus(`Sin resultados para «${state.query}」 😕`);
+      setStatus(`Sin resultados para «${state.query}» 😕`);
       state.noMore = true;
     }
     if (!page.hasMore) state.noMore = true;
   } catch (err) {
-    setStatus(`❌ Error: ${err.message}`);
+    if (err.message.includes("403") || err.message.includes("401")) {
+      setStatus("❌ La API key no es válida o expiró. Revisa la configuración.");
+      els.settings.showModal();
+    } else {
+      setStatus(`❌ Error: ${err.message}`);
+    }
     state.noMore = true;
   } finally {
     state.loading = false;
@@ -274,7 +191,6 @@ const io = new IntersectionObserver(
 io.observe(els.sentinel);
 
 els.openSettings.addEventListener("click", () => {
-  els.provider.value = state.provider;
   els.apiKey.value = state.apiKey;
   els.settings.showModal();
 });
@@ -282,7 +198,6 @@ els.openSettings.addEventListener("click", () => {
 els.closeSettings.addEventListener("click", () => els.settings.close());
 
 els.saveSettings.addEventListener("click", () => {
-  state.provider = els.provider.value;
   state.apiKey = els.apiKey.value.trim();
   saveConfig();
   els.settings.close();
@@ -290,4 +205,7 @@ els.saveSettings.addEventListener("click", () => {
 });
 
 loadConfig();
+if (!state.apiKey) {
+  els.settings.showModal();
+}
 loadMore(true);
