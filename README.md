@@ -8,7 +8,7 @@ Mini aplicación web para buscar GIFs al instante, construida con HTML + CSS + J
 - 🔥 Botón de GIFs en tendencia
 - ♾️ Scroll infinito (carga automática al llegar al final)
 - 📋 Copiar el enlace de un GIF con un clic
-- ⚙️ Soporta **Giphy** o **Tenor** como proveedor
+- ⚙️ Usa la **API de Giphy**
 
 ## Cómo usarla
 
@@ -25,13 +25,11 @@ Luego abre http://localhost:8000
 
 ## Obtener una API key
 
-La API de Tenor (modo demo) funciona sin clave. Para usar **Giphy**:
+La web necesita una **API key de Giphy** (gratuita):
 
-1. Regístrate en [Giphy Developers](https://developers.giphy.com/) y crea una app.
+1. Regístrate en [Giphy Developers](https://developers.giphy.com/) y crea una app (tipo «API»).
 2. Copia tu **API Key** y pégala en «⚙️ Configurar API key».
 3. La clave se guarda solo en el `localStorage` de tu navegador.
-
-Para usar **Tenor**, crea un proyecto en [Google Cloud](https://console.cloud.google.com/), habilita la Tenor API y genera una clave; también se guarda localmente.
 
 ## Estructura
 
@@ -44,4 +42,4 @@ Para usar **Tenor**, crea un proyecto en [Google Cloud](https://console.cloud.go
 ## Notas
 
 - Las claves se almacenan únicamente en tu navegador; no hay backend.
-- El filtro de contenido está por defecto en `pg-13` (Giphy) / `medium` (Tenor).
+- El filtro de contenido está por defecto en `pg-13`.
