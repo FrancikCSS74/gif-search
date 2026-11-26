@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscador de GIFs</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>🎬 Buscador de <span class="accent">GIFs</span></h1>
+    <p class="subtitle">Busca, descubre y comparte GIFs al instante</p>
+
+    <form id="search-form" autocomplete="off">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Escribe algo… por ejemplo: gato feliz"
+        aria-label="Buscar GIFs"
+      />
+      <button type="submit" id="search-btn">Buscar</button>
+      <button type="button" id="trending-btn" title="GIFs en tendencia">🔥</button>
+    </form>
+  </header>
+
+  <main>
+    <div id="status" class="status" hidden></div>
+    <section id="results" class="grid" aria-live="polite"></section>
+    <div id="sentinel"></div>
+  </main>
+
+  <dialog id="settings">
+    <h2>⚙️ Configuración de API</h2>
+    <p>
+      Esta app usa la API pública de <strong>Giphy</strong> o <strong>Tenor</strong>.
+      Pega tu API key (se guarda solo en tu navegador).
+    </p>
+    <label>
+      Proveedor:
+      <select id="provider">
+        <option value="giphy">Giphy</option>
+        <option value="tenor">Tenor</option>
+      </select>
+    </label>
+    <label>
+      API Key:
+      <input id="api-key" type="password" placeholder="pega aquí tu API key" />
+    </label>
+    <p class="hint">
+      Consigue una gratis:
+      <a href="https://developers.giphy.com/dashboard/" target="_blank" rel="noopener">Giphy Developers</a> ·
+      <a href="https://tenor.googleapis.com/v2#featured" target="_blank" rel="noopener">Tenor (Google Cloud)</a>
+    </p>
+    <div class="dialog-actions">
+      <button id="save-settings">Guardar</button>
+      <button id="close-settings" class="ghost">Cancelar</button>
+    </div>
+  </dialog>
+
+  <footer>
+    <button id="open-settings" class="ghost">⚙️ Configurar API key</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
