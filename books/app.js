@@ -249,3 +249,77 @@ const io = new IntersectionObserver(
 io.observe(els.sentinel);
 
 loadMore(true);
+
+/* ---- Modo oscuro / claro ---- */
+const THEME_KEY = "site-theme";
+const themeBtn = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+  document.body.classList.toggle("light", theme === "light");
+}
+
+themeBtn.addEventListener("click", () => {
+  const next = document.body.classList.contains("light") ? "dark" : "light";
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+});
+
+applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+
+/* ---- Fondo: puntos conectados ---- */
+const bgCanvas = document.getElementById("bg");
+const bgCtx = bgCanvas.getContext("2d");
+let bgDots = [];
+
+function resizeBg() {
+  bgCanvas.width = window.innerWidth;
+  bgCanvas.height = window.innerHeight;
+  const count = Math.min(80, Math.floor((window.innerWidth * window.innerHeight) / 22000));
+  bgDots = Array.from({ length: count }, () => ({
+    x: Math.random() * bgCanvas.width,
+    y: Math.random() * bgCanvas.height,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: 1.2 + Math.random() * 1.8,
+  }));
+}
+
+function drawBg() {
+  bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+  const light = document.body.classList.contains("light");
+  const rgb = light ? "0,0,0" : "0,255,65";
+  const LINK_DIST = 120;
+
+  for (const d of bgDots) {
+    d.x += d.vx;
+    d.y += d.vy;
+    if (d.x < 0 || d.x > bgCanvas.width) d.vx *= -1;
+    if (d.y < 0 || d.y > bgCanvas.height) d.vy *= -1;
+    bgCtx.beginPath();
+    bgCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+    bgCtx.fillStyle = `rgba(${rgb},0.45)`;
+    bgCtx.fill();
+  }
+
+  for (let i = 0; i < bgDots.length; i++) {
+    for (let j = i + 1; j < bgDots.length; j++) {
+      const dx = bgDots[i].x - bgDots[j].x;
+      const dy = bgDots[i].y - bgDots[j].y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < LINK_DIST) {
+        bgCtx.beginPath();
+        bgCtx.moveTo(bgDots[i].x, bgDots[i].y);
+        bgCtx.lineTo(bgDots[j].x, bgDots[j].y);
+        bgCtx.strokeStyle = `rgba(${rgb},${(1 - dist / LINK_DIST) * 0.22})`;
+        bgCtx.lineWidth = 1;
+        bgCtx.stroke();
+      }
+    }
+  }
+
+  requestAnimationFrame(drawBg);
+}
+
+resizeBg();
+window.addEventListener("resize", resizeBg);
+drawBg();

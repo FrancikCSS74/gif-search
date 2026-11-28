@@ -14,6 +14,20 @@
 
 * { box-sizing: border-box; }
 
+#bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
 ::selection {
   background: var(--accent);
   color: #000;
@@ -297,7 +311,51 @@ dialog input[type="password"]:focus {
   margin-top: 8px;
 }
 
-@media (max-width: 600px) {
+/* ---- Tema claro ---- */
+body.light {
+  --bg: #f2f5f2;
+  --surface: #ffffff;
+  --surface-2: #e9efe9;
+  --text: #0a0a0a;
+  --text-dim: #3a3a3a;
+  --muted: #6f7a6f;
+  --accent: #007a1f;
+  --accent-2: #005a17;
+  --border: #b7c2b7;
+  --glow: none;
+}
+
+body.light,
+body.light .accent {
+  text-shadow: none;
+}
+
+body.light::before {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.04) 0px,
+    rgba(0, 0, 0, 0.04) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+body.light dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+
+body.light button:hover {
+  color: #fff;
+  box-shadow: 0 0 12px rgba(0, 122, 31, 0.35);
+}
+
+body.light .card:hover,
+body.light .card:focus {
+  box-shadow: 0 0 10px rgba(0, 122, 31, 0.25);
+}
+
+.theme-toggle {
+  font-size: 1.1rem;
+  padding: 10px 16px;
+}
   #search-form { flex-wrap: wrap; }
   #search-btn { flex: 1; }
 }
