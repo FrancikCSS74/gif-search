@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https: data:; connect-src https://openlibrary.org; frame-ancestors 'none'; base-uri 'none'"
+  />
+  <meta name="referrer" content="no-referrer" />
+  <title>Buscador de Libros</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1><span class="prompt">❯</span> buscador_de_<span class="accent">libros</span><span class="cursor">_</span></h1>
+    <p class="subtitle">// busca libros por título, autor, ISBN o tema — v1.0</p>
+
+    <form id="search-form" autocomplete="off">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="root@libros:~$ escribe aquí…"
+        aria-label="Buscar libros"
+      />
+      <button type="submit" id="search-btn">&gt; buscar</button>
+    </form>
+  </header>
+
+  <main>
+    <div id="status" class="status" hidden></div>
+    <section id="results" class="grid" aria-live="polite"></section>
+    <div id="sentinel"></div>
+  </main>
+
+  <dialog id="detail">
+    <div class="detail-head">
+      <img id="d-cover" alt="" hidden />
+      <div class="detail-title">
+        <h2 id="d-title"></h2>
+        <p id="d-authors" class="dim"></p>
+        <p id="d-meta" class="dim"></p>
+        <div id="d-rating" class="rating"></div>
+      </div>
+    </div>
+    <p id="d-desc" class="desc"></p>
+    <p id="d-categories" class="dim"></p>
+    <div class="dialog-actions">
+      <a id="d-link" href="#" target="_blank" rel="noopener noreferrer" hidden>&gt; ver en openlibrary ↗</a>
+      <button id="close-detail" class="ghost">cerrar [esc]</button>
+    </div>
+  </dialog>
+
+  <footer>
+    <p class="dim">datos: openlibrary api · sin registro · sin claves</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
