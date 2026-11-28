@@ -8,18 +8,18 @@
 </head>
 <body>
   <header class="hero">
-    <h1>🎬 Buscador de <span class="accent">GIFs</span></h1>
-    <p class="subtitle">Busca, descubre y comparte GIFs al instante</p>
+    <h1><span class="prompt">❯</span> buscador_de_<span class="accent">gifs</span><span class="cursor">_</span></h1>
+    <p class="subtitle">// busca, descubre y comparte gifs — v1.0</p>
 
     <form id="search-form" autocomplete="off">
       <input
         id="search-input"
         type="text"
-        placeholder="Escribe algo… por ejemplo: gato feliz"
+        placeholder="root@gifs:~$ escribe aquí…"
         aria-label="Buscar GIFs"
       />
-      <button type="submit" id="search-btn">Buscar</button>
-      <button type="button" id="trending-btn" title="GIFs en tendencia">🔥</button>
+      <button type="submit" id="search-btn">&gt; buscar</button>
+      <button type="button" id="trending-btn" title="GIFs en tendencia">&gt; 🔥</button>
     </form>
   </header>
 
@@ -30,7 +30,7 @@
   </main>
 
   <dialog id="settings">
-    <h2>⚙️ Configuración de API</h2>
+    <h2>config_api.sh</h2>
     <p>
       Esta app usa la <strong>API de Giphy</strong>. Consigue tu API key gratis
       (tarda 2 minutos) y pégala aquí — se guarda solo en tu navegador.
@@ -52,7 +52,7 @@
   </dialog>
 
   <footer>
-    <button id="open-settings" class="ghost">⚙️ Configurar API key</button>
+    <button id="open-settings" class="ghost">⚙️ config_api.sh</button>
   </footer>
 
   <script src="app.js"></script>
