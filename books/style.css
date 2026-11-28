@@ -34,7 +34,7 @@ footer {
 
 body {
   margin: 0;
-  font-family: "Special Elite", "Courier New", Courier, monospace;
+  font-family: "Courier Prime", "Courier New", Courier, monospace;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -385,4 +385,12 @@ body.light .card:focus-visible {
   .card { flex-direction: column; }
   .card img { width: 100%; height: auto; max-height: 260px; }
   .detail-head { flex-direction: column; }
+}
+
+/* ---- Fuentes: titulos en papel, texto legible ---- */
+h1,
+dialog h2,
+button,
+.card .t {
+  font-family: "Special Elite", "Courier Prime", "Courier New", monospace;
 }
