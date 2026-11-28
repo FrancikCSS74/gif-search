@@ -19,6 +19,7 @@ const els = {
   settings: document.getElementById("settings"),
   openSettings: document.getElementById("open-settings"),
   closeSettings: document.getElementById("close-settings"),
+  clearKey: document.getElementById("clear-key"),
   saveSettings: document.getElementById("save-settings"),
   provider: document.getElementById("provider"),
   apiKey: document.getElementById("api-key"),
@@ -196,6 +197,14 @@ els.openSettings.addEventListener("click", () => {
 });
 
 els.closeSettings.addEventListener("click", () => els.settings.close());
+
+els.clearKey.addEventListener("click", () => {
+  state.apiKey = "";
+  saveConfig();
+  els.apiKey.value = "";
+  els.settings.close();
+  loadMore(true);
+});
 
 els.saveSettings.addEventListener("click", () => {
   state.apiKey = els.apiKey.value.trim();
