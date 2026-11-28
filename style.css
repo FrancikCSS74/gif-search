@@ -55,7 +55,7 @@ h1 {
   font-size: clamp(1.4rem, 4vw, 2.2rem);
   font-weight: 700;
   letter-spacing: 1px;
-  text-transform: lowercase;
+  text-transform: uppercase;
 }
 
 .prompt { color: var(--text-dim); }
