@@ -227,6 +227,12 @@ footer {
   border-top: 1px solid var(--border);
 }
 
+footer .dim {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 .nav-link {
   display: inline-block;
   margin-left: 12px;
