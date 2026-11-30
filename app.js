@@ -12,7 +12,6 @@ const els = {
   form: document.getElementById("search-form"),
   input: document.getElementById("search-input"),
   searchBtn: document.getElementById("search-btn"),
-  trendingBtn: document.getElementById("trending-btn"),
   results: document.getElementById("results"),
   status: document.getElementById("status"),
   sentinel: document.getElementById("sentinel"),
@@ -136,7 +135,6 @@ async function loadMore(reset = false) {
 
   state.loading = true;
   els.searchBtn.disabled = true;
-  els.trendingBtn.disabled = true;
   if (reset && !els.results.childElementCount) {
     setStatus(state.query ? "🔍 Buscando…" : "🔥 Cargando trending…");
   }
@@ -165,19 +163,12 @@ async function loadMore(reset = false) {
   } finally {
     state.loading = false;
     els.searchBtn.disabled = false;
-    els.trendingBtn.disabled = false;
   }
 }
 
 els.form.addEventListener("submit", (e) => {
   e.preventDefault();
   state.query = els.input.value.trim();
-  loadMore(true);
-});
-
-els.trendingBtn.addEventListener("click", () => {
-  els.input.value = "";
-  state.query = "";
   loadMore(true);
 });
 
