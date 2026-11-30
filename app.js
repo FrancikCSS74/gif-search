@@ -130,7 +130,7 @@ async function loadMore(reset = false) {
   }
 
   if (!state.apiKey) {
-    setStatus("⚠️ Pega tu API key de Giphy para empezar (es gratis y tarda 2 minutos).");
+    setStatus("⚠️ configura tu API key: pulsa ⚙️ config_api.sh abajo y sigue los pasos");
     return;
   }
 

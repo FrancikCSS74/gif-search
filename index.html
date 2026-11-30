@@ -47,19 +47,51 @@
   <dialog id="settings">
     <h2>config_api.sh</h2>
     <p>
-      Esta app usa la <strong>API de Giphy</strong>. Consigue tu API key gratis
-      (tarda 2 minutos) y pégala aquí — se guarda solo en tu navegador.
+      Esta app usa la <strong>API de Giphy</strong>. Cada visitante necesita su
+      propia API key (gratis, sin tarjeta). Sigue estos pasos:
     </p>
+
+    <ol class="steps">
+      <li>
+        <strong>Regístrate o inicia sesión</strong> en
+        <a href="https://developers.giphy.com/" target="_blank" rel="noopener">developers.giphy.com ↗</a>
+        → botón <em>«Create Account»</em> (o <em>Sign In</em> si ya tienes cuenta de Giphy).
+      </li>
+      <li>
+        Entra en el <a href="https://developers.giphy.com/dashboard/" target="_blank" rel="noopener">Dashboard ↗</a>
+        (menú superior → <em>Dashboard</em>). Verás el panel de tus apps.
+      </li>
+      <li>
+        Pulsa <strong>«Create an App»</strong> (botón azul arriba a la derecha).
+      </li>
+      <li>
+        Elige la opción <strong>«API»</strong> (no «SDK»), escribe un nombre
+        (ej. <em>mi-buscador-gifs</em>) y una descripción corta, acepta los
+        términos y pulsa <strong>«Create App»</strong>.
+      </li>
+      <li>
+        En la ficha de tu app aparece la <strong>API Key</strong> (una cadena
+        larga de letras y números). Cópiala con el botón de copiar.
+      </li>
+      <li>
+        Pégala aquí abajo y pulsa <strong>Guardar</strong>. ¡Listo! La clave se
+        guarda solo en <em>tu navegador</em> (localStorage) — nunca se envía a
+        ningún servidor nuestro.
+      </li>
+    </ol>
+
+    <p class="hint">
+      💡 Notas:
+      la key gratuita permite buscar y ver GIFs con límites generosos para uso
+      personal; si algún día ves error 403/429, es que se agotó la cuota del
+      día — vuelve mañana o crea otra app. Si compartes ordenador, borra la
+      clave con el botón 🗑️ antes de irte.
+    </p>
+
     <label>
       API Key de Giphy:
       <input id="api-key" type="password" placeholder="pega aquí tu API key" />
     </label>
-    <p class="hint">
-      Cómo conseguirla:
-      <a href="https://developers.giphy.com/dashboard/" target="_blank" rel="noopener">1. Crea una cuenta en Giphy Developers</a> →
-      <a href="https://developers.giphy.com/dashboard/#/createapp" target="_blank" rel="noopener">2. Crea una app (elige «API»)</a> →
-      copia la clave que aparece.
-    </p>
     <div class="dialog-actions">
       <button id="clear-key" class="ghost">🗑️ Borrar clave</button>
       <button id="save-settings">Guardar</button>

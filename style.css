@@ -356,6 +356,46 @@ body.light .card:focus {
   font-size: 1.1rem;
   padding: 10px 16px;
 }
+
+/* ---- Guia de pasos en config ---- */
+ol.steps {
+  margin: 0 0 16px;
+  padding-left: 0;
+  list-style: none;
+  counter-reset: paso;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+ol.steps li {
+  counter-increment: paso;
+  position: relative;
+  padding-left: 34px;
+  margin-bottom: 12px;
+}
+
+ol.steps li::before {
+  content: counter(paso) ">";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+ol.steps a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+
+ol.steps a:hover {
+  text-decoration: underline;
+}
+
+dialog {
+  max-width: 640px;
+}
   #search-form { flex-wrap: wrap; }
   #search-btn { flex: 1; }
 }
