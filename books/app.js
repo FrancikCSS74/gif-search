@@ -288,41 +288,29 @@ function newBook(startAnywhere) {
   };
 }
 
+const bookSprite = new Image();
+bookSprite.src = "enchanted-book.png";
+
 function drawEnchantedBook(b) {
-  const w = b.size;
-  const h = b.size * 0.8;
-  const px = Math.max(2, Math.round(b.size / 10));
+  const w = b.size * 1.7;
+  const h = w * (bookSprite.height / bookSprite.width);
 
   bgCtx.globalAlpha = b.alpha;
+  if (bookSprite.complete && bookSprite.naturalWidth) {
+    bgCtx.drawImage(bookSprite, -w / 2, -h / 2, w, h);
+  }
 
-  // contorno oscuro (pixel-art)
-  bgCtx.fillStyle = "#2e1a5e";
-  bgCtx.fillRect(-w / 2, -h / 2, w, h);
-
-  // portada purpura
-  bgCtx.fillStyle = b.tint;
-  bgCtx.fillRect(-w / 2 + px, -h / 2 + px, w - px * 2, h - px * 2);
-
-  // lomo/canto de paginas (tira clara a la izquierda)
-  bgCtx.fillStyle = "#e8dcc8";
-  bgCtx.fillRect(-w / 2 + px, -h / 2 + px, px, h - px * 2);
-
-  // broche dorado
-  bgCtx.fillStyle = "#f2c744";
-  bgCtx.fillRect(w / 2 - px * 2, -px, px * 2, px * 2);
-  bgCtx.fillStyle = "#c79a1e";
-  bgCtx.fillRect(w / 2 - px * 2, -px, px * 2, Math.ceil(px / 2));
-
-  // destellos magicos que titilan
+  // destellos magicos que titilan alrededor del libro
+  const px = Math.max(2, Math.round(b.size / 10));
   const tw = (Math.sin(b.tw) + 1) / 2;
   bgCtx.fillStyle = "#9ff3ff";
-  const s1 = px * 1.5 + tw * px;
-  bgCtx.fillRect(-w / 2 + px * 2, -h / 2 + px * 2, s1, Math.max(1, px / 2));
-  bgCtx.fillRect(-w / 2 + px * 2 + s1 / 2 - Math.max(1, px / 4), -h / 2 + px * 2 - s1 / 2 + s1 / 2, Math.max(1, px / 2), s1);
+  const s1 = px + tw * px;
+  bgCtx.fillRect(-w / 2 - px, -h / 2, s1, Math.max(1, px / 2));
+  bgCtx.fillRect(-w / 2 - px + s1 / 2 - Math.max(1, px / 4), -h / 2 - s1 / 2, Math.max(1, px / 2), s1);
   bgCtx.fillStyle = "#ffffff";
   const s2 = px + (1 - tw) * px;
-  bgCtx.fillRect(w / 2 - px * 3, h / 2 - px * 3, s2, Math.max(1, px / 2));
-  bgCtx.fillRect(w / 2 - px * 3 + s2 / 2 - Math.max(1, px / 4), h / 2 - px * 3 - s2 / 2 + s2 / 2, Math.max(1, px / 2), s2);
+  bgCtx.fillRect(w / 2, h / 2 - px, s2, Math.max(1, px / 2));
+  bgCtx.fillRect(w / 2 + s2 / 2 - Math.max(1, px / 4), h / 2 - px - s2 / 2, Math.max(1, px / 2), s2);
 }
 
 function resizeBg() {
