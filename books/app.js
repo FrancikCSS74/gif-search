@@ -295,7 +295,7 @@ function drawEnchantedBook(b) {
   const w = b.size * 1.7;
   const h = w * (bookSprite.height / bookSprite.width);
 
-  bgCtx.globalAlpha = b.alpha;
+  bgCtx.globalAlpha = b.displayAlpha ?? b.alpha;
   if (bookSprite.complete && bookSprite.naturalWidth) {
     bgCtx.drawImage(bookSprite, -w / 2, -h / 2, w, h);
   }
@@ -316,7 +316,7 @@ function drawEnchantedBook(b) {
 function resizeBg() {
   bgCanvas.width = window.innerWidth;
   bgCanvas.height = window.innerHeight;
-  const count = Math.max(10, Math.min(26, Math.floor(bgCanvas.width / 55)));
+  const count = Math.max(18, Math.min(42, Math.floor(bgCanvas.width / 34)));
   books = Array.from({ length: count }, () => newBook(true));
 }
 
@@ -330,9 +330,14 @@ function drawBg() {
     b.sway += 0.01;
     b.tw += 0.06;
 
-    if (b.y > bgCanvas.height + 60 || b.x < -80 || b.x > bgCanvas.width + 80) {
+    if (b.y > bgCanvas.height + 80 || b.x < -100 || b.x > bgCanvas.width + 100) {
       Object.assign(b, newBook(false));
     }
+
+    // fundido de entrada al aparecer y de salida al irse (sin saltos)
+    const fadeIn = Math.min(1, (b.y + 60) / 90);
+    const fadeOut = Math.min(1, (bgCanvas.height + 80 - b.y) / 100);
+    b.displayAlpha = b.alpha * Math.max(0, fadeIn) * Math.max(0, fadeOut);
 
     bgCtx.save();
     bgCtx.translate(b.x, b.y);
