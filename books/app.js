@@ -266,57 +266,59 @@ themeBtn.addEventListener("click", () => {
 
 applyTheme(localStorage.getItem(THEME_KEY) || "light");
 
-/* ---- Fondo: puntos conectados ---- */
+/* ---- Fondo: libros cayendo ---- */
 const bgCanvas = document.getElementById("bg");
 const bgCtx = bgCanvas.getContext("2d");
-let bgDots = [];
+const BOOK_EMOJIS = ["📕", "📗", "📘", "📙", "📚", "📓"];
+let books = [];
+
+function newBook(startAnywhere) {
+  return {
+    x: Math.random() * bgCanvas.width,
+    y: startAnywhere ? Math.random() * bgCanvas.height : -60,
+    size: 18 + Math.random() * 26,
+    vy: 0.4 + Math.random() * 0.8,
+    vx: (Math.random() - 0.5) * 0.6,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.02,
+    sway: Math.random() * Math.PI * 2,
+    emoji: BOOK_EMOJIS[Math.floor(Math.random() * BOOK_EMOJIS.length)],
+    alpha: 0.12 + Math.random() * 0.14,
+  };
+}
 
 function resizeBg() {
   bgCanvas.width = window.innerWidth;
   bgCanvas.height = window.innerHeight;
-  const count = Math.min(80, Math.floor((window.innerWidth * window.innerHeight) / 22000));
-  bgDots = Array.from({ length: count }, () => ({
-    x: Math.random() * bgCanvas.width,
-    y: Math.random() * bgCanvas.height,
-    vx: (Math.random() - 0.5) * 0.4,
-    vy: (Math.random() - 0.5) * 0.4,
-    r: 1.2 + Math.random() * 1.8,
-  }));
+  const count = Math.max(10, Math.min(26, Math.floor(bgCanvas.width / 55)));
+  books = Array.from({ length: count }, () => newBook(true));
 }
 
 function drawBg() {
   bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-  const light = document.body.classList.contains("light");
-  const rgb = light ? "70,50,30" : "217,164,65";
-  const LINK_DIST = 120;
 
-  for (const d of bgDots) {
-    d.x += d.vx;
-    d.y += d.vy;
-    if (d.x < 0 || d.x > bgCanvas.width) d.vx *= -1;
-    if (d.y < 0 || d.y > bgCanvas.height) d.vy *= -1;
-    bgCtx.beginPath();
-    bgCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-    bgCtx.fillStyle = `rgba(${rgb},0.45)`;
-    bgCtx.fill();
-  }
+  for (const b of books) {
+    b.y += b.vy;
+    b.x += b.vx + Math.sin(b.sway) * 0.3;
+    b.rot += b.vrot;
+    b.sway += 0.01;
 
-  for (let i = 0; i < bgDots.length; i++) {
-    for (let j = i + 1; j < bgDots.length; j++) {
-      const dx = bgDots[i].x - bgDots[j].x;
-      const dy = bgDots[i].y - bgDots[j].y;
-      const dist = Math.hypot(dx, dy);
-      if (dist < LINK_DIST) {
-        bgCtx.beginPath();
-        bgCtx.moveTo(bgDots[i].x, bgDots[i].y);
-        bgCtx.lineTo(bgDots[j].x, bgDots[j].y);
-        bgCtx.strokeStyle = `rgba(${rgb},${(1 - dist / LINK_DIST) * 0.22})`;
-        bgCtx.lineWidth = 1;
-        bgCtx.stroke();
-      }
+    if (b.y > bgCanvas.height + 60 || b.x < -80 || b.x > bgCanvas.width + 80) {
+      Object.assign(b, newBook(false));
     }
+
+    bgCtx.save();
+    bgCtx.translate(b.x, b.y);
+    bgCtx.rotate(b.rot);
+    bgCtx.globalAlpha = b.alpha;
+    bgCtx.font = `${b.size}px serif`;
+    bgCtx.textAlign = "center";
+    bgCtx.textBaseline = "middle";
+    bgCtx.fillText(b.emoji, 0, 0);
+    bgCtx.restore();
   }
 
+  bgCtx.globalAlpha = 1;
   requestAnimationFrame(drawBg);
 }
 
