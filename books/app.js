@@ -264,7 +264,7 @@ themeBtn.addEventListener("click", () => {
   applyTheme(next);
 });
 
-applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+applyTheme(localStorage.getItem(THEME_KEY) || "light");
 
 /* ---- Fondo: puntos conectados ---- */
 const bgCanvas = document.getElementById("bg");
@@ -287,7 +287,7 @@ function resizeBg() {
 function drawBg() {
   bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
   const light = document.body.classList.contains("light");
-  const rgb = light ? "0,0,0" : "0,255,65";
+  const rgb = light ? "70,50,30" : "217,164,65";
   const LINK_DIST = 120;
 
   for (const d of bgDots) {

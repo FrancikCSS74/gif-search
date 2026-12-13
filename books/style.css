@@ -1,14 +1,14 @@
 :root {
-  --bg: #030703;
-  --surface: #0a120a;
-  --surface-2: #0d1a0d;
-  --text: #00ff41;
-  --text-dim: #00b32d;
-  --muted: #007a1f;
-  --accent: #00ff41;
-  --accent-2: #39ff14;
-  --border: #005a17;
-  --glow: 0 0 8px rgba(0, 255, 65, 0.5);
+  --bg: #1e150b;
+  --surface: #2a1e10;
+  --surface-2: #332715;
+  --text: #f0e3c4;
+  --text-dim: #cbb88f;
+  --muted: #8f7c58;
+  --accent: #d9a441;
+  --accent-2: #b5651d;
+  --border: #4d3b21;
+  --glow: none;
 }
 
 * { box-sizing: border-box; }
@@ -34,27 +34,15 @@ footer {
 
 body {
   margin: 0;
-  font-family: "Courier Prime", "Courier New", Courier, monospace;
+  font-family: Georgia, "Times New Roman", "Courier Prime", serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  text-shadow: var(--glow);
+  text-shadow: none;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.25) 0px,
-    rgba(0, 0, 0, 0.25) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-}
+/* estilo papel: sin lineas CRT */
+body::before { display: none; }
 
 .hero {
   text-align: center;
@@ -337,15 +325,15 @@ footer p { margin: 0 0 14px; font-size: 0.8rem; }
 
 /* ---- Tema claro ---- */
 body.light {
-  --bg: #f2f5f2;
-  --surface: #ffffff;
-  --surface-2: #e9efe9;
-  --text: #0a0a0a;
-  --text-dim: #3a3a3a;
-  --muted: #6f7a6f;
-  --accent: #007a1f;
-  --accent-2: #005a17;
-  --border: #b7c2b7;
+  --bg: #f5ecd9;
+  --surface: #fbf5e6;
+  --surface-2: #efe5cc;
+  --text: #3b2f1e;
+  --text-dim: #6b5a3e;
+  --muted: #93805e;
+  --accent: #8b4513;
+  --accent-2: #a0522d;
+  --border: #d9c9a4;
   --glow: none;
 }
 
@@ -393,4 +381,40 @@ dialog h2,
 button,
 .card .t {
   font-family: "Special Elite", "Courier Prime", "Courier New", monospace;
+}
+
+/* ---- Detalles de estilo libro/papel ---- */
+.card,
+button,
+#search-input,
+dialog {
+  border-radius: 6px;
+}
+
+.card {
+  box-shadow: 0 2px 6px rgba(59, 47, 30, 0.15);
+}
+
+.card:hover,
+.card:focus-visible {
+  box-shadow: 0 4px 14px rgba(59, 47, 30, 0.28);
+  border-color: var(--accent);
+}
+
+.card img {
+  filter: sepia(0.25) saturate(0.9);
+  border-radius: 4px 0 0 4px;
+}
+
+body.light .card img {
+  filter: sepia(0.35);
+}
+
+h1 {
+  text-transform: none;
+  letter-spacing: 0.5px;
+}
+
+.rating {
+  color: var(--accent-2);
 }
