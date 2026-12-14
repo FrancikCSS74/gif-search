@@ -266,6 +266,57 @@ themeBtn.addEventListener("click", () => {
 
 applyTheme(localStorage.getItem(THEME_KEY) || "light");
 
+/* ---- Titulo estilo nota de secuestro (letras recortadas) ---- */
+const RANSOM_FONTS = [
+  "Georgia, serif",
+  "'Times New Roman', serif",
+  "'Special Elite', 'Courier Prime', monospace",
+  "'Courier Prime', 'Courier New', monospace",
+  "Impact, sans-serif",
+  "cursive",
+];
+const RANSOM_COLORS = [
+  "#3b2f1e", "#6b5a3e", "#8b4513", "#a0522d",
+  "#5b2ab8", "#7e3ff2", "#b5651d", "#1e5a8a",
+  "#8a4fe8", "#2e6b34",
+];
+const RANSOM_ACCENT = ["#5b2ab8", "#7e3ff2", "#8a4fe8", "#a0522d", "#b5651d"];
+
+function ransomizeTextNode(node, colors) {
+  const frag = document.createDocumentFragment();
+  for (const ch of node.textContent) {
+    if (ch === " ") {
+      frag.appendChild(document.createTextNode(" "));
+      continue;
+    }
+    const s = document.createElement("span");
+    s.className = "ransom";
+    s.textContent = ch;
+    s.style.fontFamily = RANSOM_FONTS[Math.floor(Math.random() * RANSOM_FONTS.length)];
+    s.style.color = colors[Math.floor(Math.random() * colors.length)];
+    const size = 0.75 + Math.random() * 0.55;
+    s.style.fontSize = `${size}em`;
+    s.style.transform = `rotate(${(Math.random() - 0.5) * 16}deg) translateY(${(Math.random() - 0.5) * 8}px)`;
+    s.style.display = "inline-block";
+    frag.appendChild(s);
+  }
+  return frag;
+}
+
+(function makeRansomTitle() {
+  const h1 = document.querySelector("h1");
+  if (!h1) return;
+  for (const node of [...h1.childNodes]) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      h1.replaceChild(ransomizeTextNode(node, RANSOM_COLORS), node);
+    } else if (node.classList?.contains("accent")) {
+      const frag = ransomizeTextNode(node, RANSOM_ACCENT);
+      node.textContent = "";
+      node.appendChild(frag);
+    }
+  }
+})();
+
 /* ---- Fondo: libros encantados (estilo Minecraft) cayendo ---- */
 const bgCanvas = document.getElementById("bg");
 const bgCtx = bgCanvas.getContext("2d");
